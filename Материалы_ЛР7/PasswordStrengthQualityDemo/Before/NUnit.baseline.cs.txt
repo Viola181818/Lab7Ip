@@ -1,0 +1,24 @@
+// Временный базовый набор «до»: оставьте эти два теста в NUnit-проекте,
+// запустите анализ, затем восстановите полный файл из MyApp.NUnitTests.
+using MyApp6;
+using NUnit.Framework;
+
+namespace MyApp.NUnitTests;
+
+[TestFixture]
+public sealed class PasswordStrengthCheckerTests
+{
+    [Test]
+    public void IsStrong_ValidPassword_ReturnsTrue()
+    {
+        var sut = new PasswordStrengthChecker();
+        Assert.That(sut.IsStrong("StrongPass1"), Is.True);
+    }
+
+    [Test]
+    public void IsStrong_ShortPassword_ReturnsFalse()
+    {
+        var sut = new PasswordStrengthChecker();
+        Assert.That(sut.IsStrong("Ab1!"), Is.False);
+    }
+}

@@ -1,0 +1,23 @@
+// Временный базовый набор «до»: оставьте эти два теста в xUnit-проекте,
+// запустите анализ, затем восстановите полный файл из MyApp.xUnitTests.
+using MyApp6;
+using Xunit;
+
+namespace MyApp.xUnitTests;
+
+public sealed class PasswordStrengthCheckerTests
+{
+    [Fact]
+    public void IsStrong_ValidPassword_ReturnsTrue()
+    {
+        var sut = new PasswordStrengthChecker();
+        Assert.True(sut.IsStrong("StrongPass1"));
+    }
+
+    [Fact]
+    public void IsStrong_ShortPassword_ReturnsFalse()
+    {
+        var sut = new PasswordStrengthChecker();
+        Assert.False(sut.IsStrong("Ab1!"));
+    }
+}
